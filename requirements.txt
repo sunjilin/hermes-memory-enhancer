@@ -1,0 +1,10 @@
+flask>=2.3.0
+flask-cors>=4.0.0
+sqlite3
+pyyaml>=6.0
+numpy>=1.21.0
+scikit-learn>=1.0.0
+sentence-transformers>=2.2.0
+httpx>=0.24.0
+click>=8.0.0
+rich>=13.0.0

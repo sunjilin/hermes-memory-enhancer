@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hermes Memory Enhancer{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <style>
+        .memory-card {
+            transition: all 0.2s ease-in-out;
+        }
+        .memory-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .importance-high {
+            border-left: 4px solid #ef4444;
+        }
+        .importance-medium {
+            border-left: 4px solid #f59e0b;
+        }
+        .importance-low {
+            border-left: 4px solid #10b981;
+        }
+        .private-memory {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-semibold text-gray-900">Hermes Memory Enhancer</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/" class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">
+                        Dashboard
+                    </a>
+                    <a href="/search" class="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">
+                        Search
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        // Global JavaScript functions
+        function formatTimestamp(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diffInHours = (now - date) / (1000 * 60 * 60);
+
+            if (diffInHours < 1) {
+                const diffInMinutes = Math.floor(diffInHours * 60);
+                return diffInMinutes <= 0 ? 'Just now' : `${diffInMinutes}m ago`;
+            } else if (diffInHours < 24) {
+                return Math.floor(diffInHours) + 'h ago';
+            } else {
+                const diffInDays = Math.floor(diffInHours / 24);
+                return diffInDays + 'd ago';
+            }
+        }
+
+        function getImportanceClass(score) {
+            if (score >= 0.7) return 'importance-high';
+            if (score >= 0.4) return 'importance-medium';
+            return 'importance-low';
+        }
+
+        function truncateText(text, maxLength = 200) {
+            if (text.length <= maxLength) return text;
+            return text.substring(0, maxLength) + '...';
+        }
+
+        // Auto-refresh functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add timestamp formatting to all timestamp elements
+            document.querySelectorAll('[data-timestamp]').forEach(el => {
+                const timestamp = el.getAttribute('data-timestamp');
+                el.textContent = formatTimestamp(timestamp);
+            });
+
+            // Add copy functionality to memory content
+            document.querySelectorAll('[data-copy]').forEach(el => {
+                el.addEventListener('click', function() {
+                    const content = this.getAttribute('data-copy');
+                    navigator.clipboard.writeText(content).then(() => {
+                        const originalText = this.textContent;
+                        this.textContent = 'Copied!';
+                        this.classList.add('text-green-600');
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            this.classList.remove('text-green-600');
+                        }, 2000);
+                    });
+                });
+            });
+        });
+    </script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

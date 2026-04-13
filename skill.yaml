@@ -1,0 +1,38 @@
+name: memory-enhancer
+description: Advanced persistent memory system for Hermes with semantic search and intelligent context injection
+version: 1.0.0
+author: Custom Development
+category: memory
+enabled: true
+config:
+  memory_enabled: true
+  max_memory_size: 10000
+  retention_days: 30
+  compression_threshold: 0.8
+  search_provider: "semantic"
+  web_ui_port: 37778
+  auto_inject: true
+  private_tag: "<private>"
+  context_limit: 2000
+  summary_model: "google/gemini-3-flash-preview"
+commands:
+  - name: "mem-search"
+    description: "Search through conversation memory with natural language"
+    usage: "mem-search <query>"
+  - name: "mem-show"
+    description: "Show recent memories"
+    usage: "mem-show [limit]"
+  - name: "mem-clear"
+    description: "Clear memories (use with caution)"
+    usage: "mem-clear [days]"
+  - name: "mem-stats"
+    description: "Show memory statistics"
+    usage: "mem-stats"
+  - name: "mem-web"
+    description: "Open memory web interface"
+    usage: "mem-web"
+hooks:
+  session_start: "src/hooks/session_start.py"
+  user_message: "src/hooks/user_message.py"
+  assistant_message: "src/hooks/assistant_message.py"
+  session_end: "src/hooks/session_end.py"
